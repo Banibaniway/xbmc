@@ -680,7 +680,7 @@ bool CInputManager::HandleKey(const CKey& key)
       CLog::LogF(LOGDEBUG, "{} pressed, trying keyboard action {:x}",
                  m_Keyboard.GetKeyName(key.GetButtonCode()), action.GetID());
 
-      if (g_application.OnAction(action))
+      if (ExecuteInputAction(action))
         return true;
       // failed to handle the keyboard action, drop down through to standard action
     }
